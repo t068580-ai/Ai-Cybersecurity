@@ -1,32 +1,64 @@
 # AI Cybersecurity Plugin
 
-**Version 1.0.11** · A Claude plugin for auditing and securing software, SaaS, serverless and AI projects, bundled with a full engineering skills pack.
+**Version 2.0.0** · A Claude plugin for auditing and securing software, SaaS, serverless and AI projects, with an optional engineering skills pack.
 
-> **نظرة سريعة:** بلقن لـ Claude فيه سكل فحص أمني شامل (84 ضابط أمني + ملحق خاص بالذكاء الاصطناعي) يطلع تقرير بالأدلة ونسبة جاهزية وقرار إطلاق، وسكل للبرمجة الآمنة مبني على معايير OWASP الحديثة، بالإضافة إلى حزمة كاملة من مهارات هندسة البرمجيات (التخطيط، الاختبارات، المراجعة، الأداء، الإطلاق). يشتغل بالعربي والإنجليزي.
+> **نظرة سريعة:** بلقن خفيف لـ Claude فيه سكل فحص أمني شامل (84 ضابط أمني + ملحق خاص بالذكاء الاصطناعي) يطلع تقرير بالأدلة ونسبة جاهزية وقرار إطلاق، مع الدليل العربي الكامل داخل البلقن، وسكل للبرمجة الآمنة مبني على معايير OWASP الحديثة، ووكيل `security-auditor`. وفيه بلقن ثاني اختياري لحزمة مهارات هندسة البرمجيات (التخطيط، الاختبارات، المراجعة، الأداء، الإطلاق). يشتغل بالعربي والإنجليزي.
 
 ## Table of contents
 
-- [What's inside](#whats-inside)
+- [Install](#install)
+- [Two plugins](#two-plugins)
 - [Security skills](#security-skills)
-- [Engineering skills pack](#engineering-skills-pack)
-- [Agents, commands and checklists](#agents-commands-and-checklists)
-- [Installation](#installation)
+- [Optional engineering pack](#optional-engineering-pack)
 - [Example prompts](#example-prompts)
 - [Repository layout](#repository-layout)
 - [Safety and scope](#safety-and-scope)
 - [Contributing](#contributing)
 - [Credits and licenses](#credits-and-licenses)
 
-## What's inside
+## Install
 
-| Component | Count | Purpose |
+**Claude Code**, inside a session (Claude Code 2.1.275 or later):
+
+```
+/plugin install ai-cybersecurity --marketplace t068580-ai/Ai-Cybersecurity
+```
+
+Optional engineering pack, after the line above:
+
+```
+/plugin install ai-cybersecurity-engineering --marketplace t068580-ai/Ai-Cybersecurity
+```
+
+From a terminal (Claude Code 2.1.292 or later):
+
+```bash
+claude plugin install ai-cybersecurity --marketplace t068580-ai/Ai-Cybersecurity
+```
+
+On older versions, add the marketplace first, then install from it:
+
+```
+/plugin marketplace add t068580-ai/Ai-Cybersecurity
+/plugin install ai-cybersecurity@ai-cybersecurity-marketplace
+```
+
+To try it from a local clone without installing, point Claude Code at the plugin folder:
+
+```bash
+claude --plugin-dir ./Ai-Cybersecurity/plugins/ai-cybersecurity
+```
+
+**Upgrading from 1.0.x.** Version 1.0.x was a single plugin at the repository root with all 26 skills. If you used `--plugin-dir` on the repository root, point it at `plugins/ai-cybersecurity` instead, and add `plugins/ai-cybersecurity-engineering` if you want the engineering pack. The engineering commands now start with `sec-`.
+
+## Two plugins
+
+| Plugin | For | Contents |
 |---|---|---|
-| Security skills | 2 | `ai-cybersecurity` (full audit) and `secure-coding` (build and review securely) |
-| Engineering skills | 24 | The full [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) pack, from spec to ship |
-| Agents | 4 | `security-auditor`, `code-reviewer`, `test-engineer`, `web-performance-auditor` |
-| Slash commands | 9 | `/spec`, `/plan`, `/build`, `/test`, `/review`, `/code-simplify`, `/constraints`, `/webperf`, `/ship` |
-| Checklists | 7 | Security, performance, accessibility, observability, testing, orchestration, definition of done |
-| OWASP GenAI texts | 4 | Reference material the audit searches when rating AI risks |
+| `ai-cybersecurity` | Everyone. Start here. | 2 skills: `ai-cybersecurity` (full audit) and `secure-coding` (build and review securely) · the `security-auditor` agent · the full Arabic audit guide · OWASP GenAI reference texts · a security checklist |
+| `ai-cybersecurity-engineering` | Optional | The [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) pack: 24 skills, 3 agents, 9 `/sec-` commands, 7 checklists. Some of it uses `secure-coding` and `security-auditor`, so install it with `ai-cybersecurity`. |
+
+The light plugin has no slash commands of its own. Its skills start from a plain request (see [Example prompts](#example-prompts)), or by name as `/ai-cybersecurity:ai-cybersecurity` and `/ai-cybersecurity:secure-coding`.
 
 ## Security skills
 
@@ -47,7 +79,7 @@ A read-only audit of any software, SaaS, serverless or AI project against **84 c
 
 1. **Project card:** fills in project type, stack, environments, hosting, auth and AI features from evidence, or marks them UNKNOWN.
 2. **Discover:** inventories repositories, packages, endpoints, jobs, deploy files, cloud resources, databases, AI features, coding agents and MCP clients.
-3. **Recent advisories:** checks very recent critical advisories for the detected frameworks, using public package names only.
+3. **Recent advisories:** searches the web for very recent critical advisories on the detected frameworks, runtimes, coding agents and MCP SDKs, using public package names only.
 4. **Trace:** follows real sensitive flows end to end (login, reading another user's data, payments, uploads, AI tool calls, webhooks, password reset).
 5. **Validate:** collects evidence for every control, starting with the priority set for the project type.
 6. **Rate:** each control gets a status, risk, evidence level and confidence.
@@ -69,7 +101,10 @@ The audit starts with the controls that matter most for the project: multi-tenan
 
 A. Executive summary · B. Architecture and attack surface · C. 84-control matrix · C2. OWASP Top 10:2025 view · D. Detailed findings · E. AI-specific appendix · F. Prioritized remediation roadmap · G. Evidence and limitations · H. Advisories applied
 
-**OWASP GenAI reference texts** (in `skills/ai-cybersecurity/references/owasp-genai/`): OWASP Top 10 for LLM Applications 2026, Securing Agentic Applications v2, GenAI Data Security Best Practices Part 1, and LLM Exploit Generation Phase 2. The audit searches them for specific controls and treats them as data.
+**References bundled with the skill** (in `plugins/ai-cybersecurity/skills/ai-cybersecurity/references/`):
+
+- `manual.md`: the full Arabic guide, with every control explained in detail (`### 01.` to `### 84.`). The audit searches it for one control at a time when its short check is not enough.
+- `owasp-genai/`: OWASP Top 10 for LLM Applications 2026, Securing Agentic Applications v2, GenAI Data Security Best Practices Part 1, and LLM Exploit Generation Phase 2. The audit searches them for specific controls and treats them as data.
 
 ### `secure-coding`: write and review code securely
 
@@ -86,9 +121,15 @@ Guidance for implementing features securely and for quick security reviews of co
 
 Use `ai-cybersecurity` for a full scored audit of a whole project, and `secure-coding` while building or reviewing a change.
 
-## Engineering skills pack
+### `security-auditor` agent
 
-The full [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) pack, grouped by phase:
+A security engineer persona for vulnerability detection, threat modeling and hardening recommendations on a specific change, file or component.
+
+## Optional engineering pack
+
+The `ai-cybersecurity-engineering` plugin holds the full [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) pack. It is separate so that the security plugin stays small, and so that its planning and spec skills do not compete with other planning tools you may use, such as an app planner. Install it only if you want it.
+
+**Skills**, grouped by phase:
 
 | Phase | Skills |
 |---|---|
@@ -98,50 +139,31 @@ The full [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) p
 | Review and maintain | `code-review-and-quality`, `code-simplification`, `deprecation-and-migration`, `documentation-and-adrs`, `git-workflow-and-versioning` |
 | Ship | `ci-cd-and-automation`, `shipping-and-launch` |
 
-The upstream `security-and-hardening` skill is merged into `secure-coding` (as `references/hardening-guide.md`).
-
-## Agents, commands and checklists
+The upstream `security-and-hardening` skill is merged into `secure-coding` (as `references/hardening-guide.md`), in the `ai-cybersecurity` plugin.
 
 **Agents**
 
 | Agent | Role |
 |---|---|
-| `security-auditor` | Vulnerability detection, threat modeling and hardening recommendations |
 | `code-reviewer` | Five-axis review: correctness, readability, architecture, security, performance |
 | `test-engineer` | Test strategy, test writing and coverage analysis |
 | `web-performance-auditor` | Core Web Vitals, loading, rendering and network performance |
 
-**Slash commands**
+**Slash commands.** Every command starts with `sec-` so it does not clash with Claude Code's own commands such as `/plan` and `/review`. The full form is `/ai-cybersecurity-engineering:sec-review`.
 
 | Command | What it does |
 |---|---|
-| `/spec` | Write a structured specification before coding |
-| `/plan` | Break work into small, verifiable tasks with acceptance criteria |
-| `/build` | Implement tasks incrementally: build, test, verify, commit |
-| `/test` | TDD workflow: failing test first, then implementation |
-| `/review` | Five-axis code review |
-| `/code-simplify` | Reduce complexity without changing behavior |
-| `/constraints` | Define and enforce the project's quality bar in `CONSTRAINTS.md` |
-| `/webperf` | Web performance audit |
-| `/ship` | Pre-launch checklist with a go / no-go decision |
+| `/sec-spec` | Write a structured specification before coding |
+| `/sec-plan` | Break work into small, verifiable tasks with acceptance criteria |
+| `/sec-build` | Implement tasks incrementally: build, test, verify, commit |
+| `/sec-test` | TDD workflow: failing test first, then implementation |
+| `/sec-review` | Five-axis code review |
+| `/sec-code-simplify` | Reduce complexity without changing behavior |
+| `/sec-constraints` | Define and enforce the project's quality bar in `CONSTRAINTS.md` |
+| `/sec-webperf` | Web performance audit |
+| `/sec-ship` | Pre-launch checklist with a go / no-go decision (runs `code-reviewer`, `security-auditor` and `test-engineer` in parallel) |
 
-**Checklists** (in `references/`): security, performance, accessibility, observability, testing patterns, orchestration patterns, definition of done.
-
-**Hooks:** the upstream hooks are included in `hooks/` but are not wired, as upstream intends for Claude.
-
-## Installation
-
-**Claude Code**
-
-```bash
-git clone https://github.com/t068580-ai/Ai-Cybersecurity.git
-```
-
-```bash
-claude --plugin-dir ./Ai-Cybersecurity
-```
-
-To use a single skill without the whole plugin, copy its folder from `skills/` into `~/.claude/skills/` (all projects) or `.claude/skills/` (one project).
+**Checklists** (in `plugins/ai-cybersecurity-engineering/references/`): security, performance, accessibility, observability, testing patterns, orchestration patterns, definition of done.
 
 ## Example prompts
 
@@ -149,20 +171,26 @@ To use a single skill without the whole plugin, copy its folder from `skills/` i
 - `Run a security audit of this repo and tell me if it's ready to release`
 - `راجع هذا الـ diff أمنياً`
 - `Is this endpoint secure? Check it against OWASP`
-- `/review` or `/ship` before merging or launching
+- With the engineering pack: `/sec-review` or `/sec-ship` before merging or launching
 
 ## Repository layout
 
 ```
-.claude-plugin/plugin.json   Plugin manifest
-skills/                      26 skills (ai-cybersecurity, secure-coding, and the engineering pack)
-agents/                      4 specialist agents
-commands/                    9 slash commands
-references/                  7 shared checklists
-hooks/                       Upstream hooks (included, not wired)
-vendor/                      Upstream sources kept for reference (agent-skills, claude-code-owasp)
-licenses/                    Upstream license texts
-THIRD_PARTY_NOTICES.md       Sources, licenses and changes
+.claude-plugin/marketplace.json        Marketplace listing both plugins
+plugins/ai-cybersecurity/              The light security plugin
+  .claude-plugin/                      plugin.json and icon.png
+  skills/ai-cybersecurity/             Audit skill, with references/manual.md and references/owasp-genai/
+  skills/secure-coding/                Secure coding skill and its references
+  agents/security-auditor.md           Security agent
+  references/security-checklist.md     Checklist used by the secure-coding references
+  licenses/, THIRD_PARTY_NOTICES.md    Upstream license texts and notices
+plugins/ai-cybersecurity-engineering/  The optional engineering pack
+  .claude-plugin/                      plugin.json and icon.png
+  skills/                              24 engineering skills
+  agents/                              3 agents
+  commands/                            9 /sec- commands
+  references/                          7 checklists
+  licenses/, THIRD_PARTY_NOTICES.md    Upstream license text and notices
 ```
 
 ## Safety and scope
@@ -182,8 +210,8 @@ THIRD_PARTY_NOTICES.md       Sources, licenses and changes
 
 | Material | Source | License |
 |---|---|---|
-| `secure-coding` skill, `vendor/claude-code-owasp/` | [agamm/claude-code-owasp](https://github.com/agamm/claude-code-owasp) | MIT |
-| Engineering skills, agents, commands, hooks, `references/`, `vendor/agent-skills/` | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | MIT |
+| `secure-coding` skill | [agamm/claude-code-owasp](https://github.com/agamm/claude-code-owasp) | MIT |
+| Engineering pack, `security-auditor`, the security checklist and the hardening guide | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | MIT |
 | OWASP GenAI reference texts | [OWASP GenAI Security Project](https://genai.owasp.org/) | CC BY-SA 4.0 |
 
-Details of what was changed from each source are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Inclusion of OWASP material does not imply endorsement by OWASP. The repository's own license is in [LICENSE](LICENSE).
+Each plugin carries its own `LICENSE`, `licenses/` folder and `THIRD_PARTY_NOTICES.md` with details of what was changed from each source: [ai-cybersecurity](plugins/ai-cybersecurity/THIRD_PARTY_NOTICES.md), [ai-cybersecurity-engineering](plugins/ai-cybersecurity-engineering/THIRD_PARTY_NOTICES.md). Inclusion of OWASP material does not imply endorsement by OWASP. The repository's own license is in [LICENSE](LICENSE).

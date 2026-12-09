@@ -1,0 +1,11 @@
+{
+  "name": "ai-cybersecurity-engineering",
+  "version": "1.0.0",
+  "description": "Optional add-on to ai-cybersecurity: the addyosmani/agent-skills engineering pack, with 24 skills for specs, planning, TDD, review, performance and launch, 3 agents, and 9 commands prefixed /sec- so they do not clash with Claude Code's own. Install ai-cybersecurity with it.",
+  "author": { "name": "MESHARI" },
+  "homepage": "https://github.com/t068580-ai/Ai-Cybersecurity",
+  "repository": "https://github.com/t068580-ai/Ai-Cybersecurity",
+  "license": "SEE LICENSE IN THIRD_PARTY_NOTICES.md",
+  "keywords": ["engineering", "spec", "planning", "tdd", "code-review", "performance", "agent-skills"],
+  "icon": "./.claude-plugin/icon.png"
+}
