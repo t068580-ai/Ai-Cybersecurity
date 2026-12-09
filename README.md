@@ -183,14 +183,14 @@ plugins/ai-cybersecurity/              The light security plugin
   skills/secure-coding/                Secure coding skill and its references
   agents/security-auditor.md           Security agent
   references/security-checklist.md     Checklist used by the secure-coding references
-  licenses/, THIRD_PARTY_NOTICES.md    Upstream license texts and notices
+  README.md, licenses/, THIRD_PARTY_NOTICES.md  Short readme, upstream license texts and notices
 plugins/ai-cybersecurity-engineering/  The optional engineering pack
   .claude-plugin/                      plugin.json and icon.png
   skills/                              24 engineering skills
   agents/                              3 agents
   commands/                            9 /sec- commands
   references/                          7 checklists
-  licenses/, THIRD_PARTY_NOTICES.md    Upstream license text and notices
+  README.md, licenses/, THIRD_PARTY_NOTICES.md  Short readme, upstream license text and notices
 ```
 
 ## Safety and scope
