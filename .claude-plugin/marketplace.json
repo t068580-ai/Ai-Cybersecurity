@@ -1,0 +1,19 @@
+{
+  "name": "ai-cybersecurity-marketplace",
+  "owner": { "name": "MESHARI", "url": "https://github.com/t068580-ai" },
+  "description": "AI Cybersecurity plugins for Claude: a light security plugin for audits and secure coding, and an optional engineering pack.",
+  "plugins": [
+    {
+      "name": "ai-cybersecurity",
+      "source": "./plugins/ai-cybersecurity",
+      "description": "Security audits against 84 controls, secure coding guidance and a security-auditor agent. Start here.",
+      "category": "security"
+    },
+    {
+      "name": "ai-cybersecurity-engineering",
+      "source": "./plugins/ai-cybersecurity-engineering",
+      "description": "Optional engineering pack: 24 skills, 3 agents and /sec- commands for specs, planning, TDD, review and launch. Use with ai-cybersecurity.",
+      "category": "development"
+    }
+  ]
+}
