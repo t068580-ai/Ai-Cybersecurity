@@ -1,6 +1,6 @@
 {
   "name": "ai-cybersecurity",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Read-only, evidence-based security audits against 84 controls with the full Arabic guide bundled, secure coding guidance from OWASP Top 10:2025, ASVS 5.0, LLM Top 10 2026 and Agentic Top 10 2026, OWASP GenAI reference texts, and a security-auditor agent.",
   "author": { "name": "MESHARI" },
   "homepage": "https://github.com/t068580-ai/Ai-Cybersecurity",
