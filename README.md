@@ -1,6 +1,6 @@
 # AI Cybersecurity Plugin
 
-**Version 2.0.0** · A Claude plugin for auditing and securing software, SaaS, serverless and AI projects, with an optional engineering skills pack.
+**Version 2.0.1** · A Claude plugin for auditing and securing software, SaaS, serverless and AI projects, with an optional engineering skills pack.
 
 > **نظرة سريعة:** بلقن خفيف لـ Claude فيه سكل فحص أمني شامل (84 ضابط أمني + ملحق خاص بالذكاء الاصطناعي) يطلع تقرير بالأدلة ونسبة جاهزية وقرار إطلاق، مع الدليل العربي الكامل داخل البلقن، وسكل للبرمجة الآمنة مبني على معايير OWASP الحديثة، ووكيل `security-auditor`. وفيه بلقن ثاني اختياري لحزمة مهارات هندسة البرمجيات (التخطيط، الاختبارات، المراجعة، الأداء، الإطلاق). يشتغل بالعربي والإنجليزي.
 
