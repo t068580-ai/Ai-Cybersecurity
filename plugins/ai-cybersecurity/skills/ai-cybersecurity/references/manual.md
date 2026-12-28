@@ -479,8 +479,8 @@ EvidenceCoverage = 100 * SUM(weight_i for PASS/PARTIAL/FAIL) / SUM(weight_i for 
 ### 45. Exposed internal dashboards
 
 - **المقصود:** لوحات Grafana/Prometheus/Redis UI/queue/admin داخلية مكشوفة على الإنترنت.
-- **الفحص الفعلي:** راجع ingress/reverse proxy/port bindings وauth وSSO وnetwork ACL وإعداد dashboards.
-- **معيار النجاح (`PASS`):** الوصول داخلي أو عبر VPN/zero-trust مع MFA وصلاحيات دقيقة عند اللزوم.
+- **الفحص الفعلي:** راجع ingress/reverse proxy/port bindings وauth وSSO وnetwork ACL وإعداد dashboards. اجرد كل أدوات إدارة قواعد البيانات عبر الويب (Adminer وpgAdmin وما يشبهها) في المستودع والـ images وملفات compose والخوادم، بما فيها النسخ المتبقية من ملف واحد مثل `adminer.php`، وسجّل إصدار كل أداة وهل وسم الـ image متحرك.
+- **معيار النجاح (`PASS`):** الوصول داخلي أو عبر VPN/zero-trust مع MFA وصلاحيات دقيقة عند اللزوم. صفحة تسجيل الدخول الخاصة بأداة إدارة قاعدة البيانات لا تُقبل وحدها كحماية: إذا كانت صفحة الدخول نفسها تُفتح بدون طبقة مصادقة أمامها (HTTP auth أو VPN أو zero-trust مع MFA) فهذه ملاحظة (finding) حتى لو كان دخول الأداة قويًا، لأن ثغرات في صفحة الدخول نفسها سمحت بتنفيذ أوامر وتجاوز الدخول.
 - **المعالجة عند وجود خلل:** إزالة النشر العام؛ ربط SSO/MFA وnetwork policies وتحسين العزل.
 - **سجّل:** `SEC-45`، الملفات/الأسطر أو الإعداد/الاختبار المؤكد، البيئة، الحالة، خطورة السياق، والقيود على ما لم يُفحص.
 
